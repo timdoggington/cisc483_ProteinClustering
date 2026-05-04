@@ -59,13 +59,13 @@ def elbow_and_silhouette(k_range=range(2, 11)):
         silhouettes.append(silhouette_score(X_scaled, km.labels_))
 
     fig, ax1 = plt.subplots(figsize=(8, 4))
-    ax1.plot(ks, inertias, '-o', label='Inertia')
+    ax1.plot(ks, inertias, '-o', label='Inertia', color="red")
     ax1.set_xlabel('k')
-    ax1.set_ylabel('Inertia')
+    ax1.set_ylabel('Inertia', color="red")
 
     ax2 = ax1.twinx()
-    ax2.plot(ks, silhouettes, '-o', color='C1', label='Silhouette')
-    ax2.set_ylabel('Silhouette')
+    ax2.plot(ks, silhouettes, '-o', color='blue', label='Silhouette')
+    ax2.set_ylabel('Silhouette', color='blue')
 
     plt.title('Elbow (inertia) and Silhouette scores by k')
     fig.tight_layout()
