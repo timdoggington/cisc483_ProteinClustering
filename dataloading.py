@@ -61,6 +61,10 @@ def load_data(plot=False):
 
         plt.xlabel("PC1")
         plt.ylabel("PC2")
+        print("Explained variance ratio:",
+            pca.explained_variance_ratio_)
+        print("Total variance explained:",
+            np.sum(pca.explained_variance_ratio_))
         plt.title("PCA of Protein Features")
         plt.legend(handles=scatter.legend_elements()[0], labels=["Non-kinase", "Kinase"])
         plt.grid(True)

@@ -67,9 +67,9 @@ def elbow_and_silhouette(k_range=range(2, 11)):
     ax2.plot(ks, silhouettes, '-o', color='C1', label='Silhouette')
     ax2.set_ylabel('Silhouette')
 
-    plt.title('Elbow (inertia) and Silhouette scores by k')
-    fig.tight_layout()
-    plt.show()
+    #plt.title('Elbow (inertia) and Silhouette scores by k')
+    #fig.tight_layout()
+    #plt.show()
 
     return inertias, silhouettes
 
@@ -81,8 +81,26 @@ if __name__ == "__main__":
 
 #Hierarchical clustering section
 sample_idx = np.random.choice(len(X_scaled), 50, replace=False)
+
 Z_sample = linkage(X_scaled[sample_idx], method='ward')
 
-plt.figure(figsize=(10,5))
-dendrogram(Z_sample, no_labels=False)
+sample_labels = df.iloc[sample_idx]['label']
+
+leaf_labels = [
+    "K" if label == 1 else "N"
+    for label in sample_labels
+]
+
+plt.figure(figsize=(12,5))
+
+dendrogram(
+    Z_sample,
+    labels=leaf_labels,
+    leaf_rotation=90
+)
+
+plt.title("Hierarchical Clustering Dendrogram")
+plt.xlabel("Proteins")
+plt.ylabel("Distance")
+
 plt.show()
